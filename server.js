@@ -10,18 +10,27 @@ const app = express();
 const mongoClient = new MongoClient(process.env.MONGODB_URI);
 
 let db;
+let dbPromise;
+
 async function connectDB() {
-    try {
-        await mongoClient.connect();
+    if (db) return db;
 
-        db = mongoClient.db("learnova");
+    if (!dbPromise) {
+        dbPromise = mongoClient.connect()
+            .then(() => {
+                db = mongoClient.db("learnova");
+                console.log("MongoDB connected successfully!");
+                return db;
+            })
+            .catch(error => {
+                dbPromise = null;
+                console.error("MongoDB connection failed:", error);
+                throw error;
+            });
+    }
 
-        console.log("MongoDB connected successfully!");
-      } catch (error) {
-          console.error("MongoDB connection failed:", error);
-          throw error;
-        }
-      }
+    return dbPromise;
+}
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 
@@ -33,6 +42,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/api/enroll', async (req, res) => {
     try {
+
+        await connectDB();
+
         const { name, email, age, state, phone, course } = req.body || {};
 
         // Validate student details
@@ -74,6 +86,8 @@ app.post('/api/enroll', async (req, res) => {
 // Get all enrolled students
 app.get('/api/students', async (req, res) => {
     try {
+        await connectDB();
+
         const students = await db.collection("enrollments")
             .find()
             .sort({ enrolledAt: -1 })
@@ -93,6 +107,9 @@ app.get('/api/students', async (req, res) => {
 // Delete a student enrollment
 app.delete('/api/students/:id', async (req, res) => {
     try {
+
+        await connectDB();
+
         const { ObjectId } = require('mongodb');
 
         const result = await db.collection("enrollments").deleteOne({
@@ -122,6 +139,8 @@ app.delete('/api/students/:id', async (req, res) => {
 // Update a student enrollment
 app.put('/api/students/:id', async (req, res) => {
     try {
+        await connectDB();
+        
         const { ObjectId } = require('mongodb');
 
         const { name, email, age, state, phone, course } = req.body;
