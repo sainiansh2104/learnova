@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Learnova | Learn. Explore. Grow.</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -29,11 +26,18 @@
             <a href="#home">Home</a>
             <a href="#categories">Categories</a>
             <a href="#courses">Courses</a>
+            <a href="#learning">Notes & Quizzes</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
+            <a href="admin.html">Admin</a>
         </nav>
 
-        <a href="#courses" class="nav-btn">Start Learning</a>
+        <div class="student-nav">
+            <a href="#myLearning" class="nav-btn">My Learning</a>
+            <button type="button" class="nav-btn" id="studentLoginButton">
+                Student Login
+            </button>
+        </div>
 
     </header>
 
@@ -64,8 +68,8 @@
                         Explore Courses →
                     </a>
 
-                    <a href="#about" class="secondary-btn">
-                        Discover More
+                    <a href="#learning" class="secondary-btn">
+                        Explore Free Learning
                     </a>
                 </div>
 
@@ -208,6 +212,13 @@
                             <strong>Beginner</strong>
                             <button class="enroll-btn">Enroll Now →</button>
                         </div>
+
+                        <button
+                            type="button"
+                            class="learn-course-btn"
+                            data-learn-course="Web Development">
+                            Explore Course →
+                        </button>
                     </div>
 
                 </article>
@@ -229,6 +240,13 @@
                             <strong>Beginner</strong>
                             <button class="enroll-btn">Enroll Now →</button>
                         </div>
+
+                        <button
+                            type="button"
+                            class="learn-course-btn"
+                            data-learn-course="Python Programming">
+                            Explore Course →
+                        </button>
                     </div>
 
                 </article>
@@ -249,11 +267,18 @@
                             <strong>Beginner</strong>
                             <button class="enroll-btn">Enroll Now →</button>
                         </div>
+
+                        <button
+                            type="button"
+                            class="learn-course-btn"
+                            data-learn-course="Data Science">
+                            Explore Course →
+                        </button>
                     </div>
 
                 </article>
 
-                <article class="course-card" data-course="UI UX Design">
+                <article class="course-card" data-course="UI/UX Design">
 
                     <div class="course-image design-image">
                         <span>🎨</span>
@@ -269,6 +294,13 @@
                             <strong>Beginner</strong>
                             <button class="enroll-btn">Enroll Now →</button>
                         </div>
+
+                        <button
+                            type="button"
+                            class="learn-course-btn"
+                            data-learn-course="UI/UX Design">
+                            Explore Course →
+                        </button>
                     </div>
 
                 </article>
@@ -289,9 +321,219 @@
                             <strong>Beginner</strong>
                             <button class="enroll-btn">Enroll Now →</button>
                         </div>
+
+                        <button
+                            type="button"
+                            class="learn-course-btn"
+                            data-learn-course="Digital Marketing">
+                            Explore Course →
+                        </button>
                     </div>
 
                 </article>
+
+            </div>
+
+        </section>
+
+        <!-- PUBLIC LEARNING SECTION -->
+        <section class="section learning-section" id="learning">
+
+            <div class="section-heading">
+                <span class="eyebrow">LEARN WITHOUT LIMITS</span>
+                <h2>Free Learning Resources</h2>
+                <p>Explore notes and test your knowledge. No enrollment required.</p>
+            </div>
+
+            <!-- Course Selection -->
+            <div class="learning-course-selector">
+
+                <label for="learningCourseSelect">
+                    Select a course
+                </label>
+
+                <select id="learningCourseSelect">
+                    <option value="">Choose a course</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+
+            </div>
+
+            <!-- Learning Tabs -->
+            <div class="learning-tabs">
+
+                <button
+                    type="button"
+                    class="learning-tab active"
+                    data-learning-tab="notes">
+                    📚 Study Notes
+                </button>
+
+                <button
+                    type="button"
+                    class="learning-tab"
+                    data-learning-tab="quizzes">
+                    📝 Quizzes
+                </button>
+
+            </div>
+
+            <!-- Notes -->
+            <div class="learning-panel" id="notesPanel">
+
+                <div class="learning-panel-heading">
+                    <h3>Course Notes</h3>
+                    <p>Read and download study material.</p>
+                </div>
+
+                <div id="courseNotesContainer">
+
+                    <div class="learning-empty-state">
+                        <span>📖</span>
+                        <h3>Select a course to explore notes</h3>
+                        <p>Course-wise notes will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Quizzes -->
+            <div class="learning-panel" id="quizzesPanel" hidden>
+
+                <div class="learning-panel-heading">
+                    <h3>Test Your Knowledge</h3>
+                    <p>Attempt MCQ quizzes and check your score.</p>
+                </div>
+
+                <div id="courseQuizContainer">
+
+                    <div class="learning-empty-state">
+                        <span>✍️</span>
+                        <h3>Select a course to explore quizzes</h3>
+                        <p>Course-wise quizzes will appear here.</p>
+                    </div>
+
+                </div>
+
+                <!-- Quiz Result -->
+                <div id="quizResultContainer" hidden>
+
+                    <h3>Your Quiz Result</h3>
+
+                    <div class="quiz-result-score">
+                        <span id="quizScore">0/0</span>
+                        <p id="quizPercentage">0%</p>
+                    </div>
+
+                    <p id="quizFeedback"></p>
+
+                    <button
+                        type="button"
+                        id="retryQuizButton">
+                        Try Again
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COURSE LEARNING AREA -->
+        <section class="section course-learning-section" id="courseLearning" hidden>
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR LEARNING SPACE</span>
+                <h2 id="learningCourseTitle">Course Learning</h2>
+                <p id="learningCourseDescription">
+                    Explore lessons, notes and quizzes.
+                </p>
+            </div>
+
+            <div class="course-learning-grid">
+
+                <div class="course-learning-card">
+                    <span>📚</span>
+                    <h3>Study Notes</h3>
+                    <p>Read course-wise learning material.</p>
+                    <button
+                        type="button"
+                        class="open-learning-tab"
+                        data-open-tab="notes">
+                        View Notes →
+                    </button>
+                </div>
+
+                <div class="course-learning-card">
+                    <span>📝</span>
+                    <h3>Practice Quizzes</h3>
+                    <p>Test your understanding with MCQs.</p>
+                    <button
+                        type="button"
+                        class="open-learning-tab"
+                        data-open-tab="quizzes">
+                        Start Quiz →
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" id="backToLearning">
+                ← Back to Learning Resources
+            </button>
+
+        </section>
+
+        <!-- MY LEARNING -->
+        <section class="section my-learning-section" id="myLearning">
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR PERSONAL SPACE</span>
+                <h2>My Learning</h2>
+                <p>Keep track of your courses and learning progress.</p>
+            </div>
+
+            <div id="studentWelcome" hidden>
+                <h3>Welcome, <span id="loggedStudentName"></span>!</h3>
+                <button type="button" id="studentLogoutButton">
+                    Logout
+                </button>
+            </div>
+
+            <div id="studentLoginPrompt">
+
+                <div class="learning-empty-state">
+                    <span>🎓</span>
+                    <h3>Start your learning journey</h3>
+                    <p>Log in to view your enrolled courses and save your progress.</p>
+
+                    <button
+                        type="button"
+                        id="myLearningLoginButton">
+                        Student Login / Register
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="myCoursesContainer" hidden>
+
+                <h3>My Enrolled Courses</h3>
+
+                <div id="studentCoursesList"></div>
+
+                <h3>My Learning Progress</h3>
+
+                <div id="studentProgressContainer"></div>
+
+                <h3>My Quiz History</h3>
+
+                <div id="studentQuizHistory"></div>
 
             </div>
 
@@ -379,78 +621,75 @@
 
         </section>
 
-        
-<!-- CONTACT SECTION -->
-<section class="contact-section" id="contact">
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
 
-    <span class="eyebrow">GET IN TOUCH</span>
+            <span class="eyebrow">GET IN TOUCH</span>
 
-    <h2>Have Questions?</h2>
+            <h2>Have Questions?</h2>
 
-    <p>We would love to hear from you.</p>
+            <p>We would love to hear from you.</p>
 
-    <div class="contact-details">
+            <div class="contact-details">
 
-        <div class="contact-item">
-            <span>✉️</span>
-            <div>
-                <strong>Email Us</strong>
-                <a href="mailto:learnova1032@gmail.com">
-                    learnova1032@gmail.com
-                </a>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <div>
+                        <strong>Email Us</strong>
+                        <a href="mailto:learnova1032@gmail.com">
+                            learnova1032@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <strong>Call Us</strong>
+                        <a href="tel:6376974507">
+                            6376974507
+                        </a>
+                    </div>
+                </div>
+
             </div>
-        </div>
 
-        <div class="contact-item">
-            <span>📞</span>
-            <div>
-                <strong>Call Us</strong>
-                <a href="tel:6376974507">
-                    6376974507
-                </a>
+        </section>
+
+        <!-- LEARNOVA AI CHATBOT -->
+        <button class="chatbot-button" id="chatbotButton">
+            ✦ Ask Learnova AI
+        </button>
+
+        <div class="chatbot-window" id="chatbotWindow" style="display: none;">
+
+            <div class="chatbot-header">
+                <div>
+                    <h3>Learnova AI</h3>
+                    <small>Your personal learning assistant</small>
+                </div>
+                <button id="closeChatbot" type="button">&times;</button>
             </div>
+
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="bot-message">
+                    Hi! 👋 I'm Learnova AI. What would you like to learn today?
+                </div>
+            </div>
+
+            <form class="chatbot-input-area" id="chatbotForm">
+                <input
+                    type="text"
+                    id="chatbotInput"
+                    placeholder="Ask me anything..."
+                    required
+                >
+                <button type="submit" id="sendChatMessage">Send</button>
+            </form>
+
         </div>
 
-    </div>
-
-</section>
-
-
-<!-- LEARNOVA AI CHATBOT -->
-
-<button class="chatbot-button" id="chatbotButton">
-    ✦ Ask Learnova AI
-</button>
-
-<div class="chatbot-window" id="chatbotWindow" style="display: none;">
-
-    <div class="chatbot-header">
-        <div>
-            <h3>Learnova AI</h3>
-            <small>Your personal learning assistant</small>
-        </div>
-        <button id="closeChatbot" type="button">&times;</button>
-    </div>
-
-    <div class="chatbot-messages" id="chatbotMessages">
-        <div class="bot-message">
-            Hi! 👋 I'm Learnova AI. What would you like to learn today?
-        </div>
-    </div>
-
-    <form class="chatbot-input-area" id="chatbotForm">
-        <input
-            type="text"
-            id="chatbotInput"
-            placeholder="Ask me anything..."
-            required
-        >
-        <button type="submit" id="sendChatMessage">Send</button>
-    </form>
-
-</div>
-
-        <!-- Enrollment Modal -->
+        <!-- ENROLLMENT MODAL -->
         <div class="modal" id="enrollmentModal">
 
             <div class="modal-content">
@@ -534,6 +773,81 @@
 
         </div>
 
+        <!-- STUDENT LOGIN / REGISTER MODAL -->
+        <div class="modal" id="studentAuthModal">
+
+            <div class="modal-content">
+
+                <button
+                    type="button"
+                    class="close-modal"
+                    id="closeStudentAuth">
+                    &times;
+                </button>
+
+                <div class="modal-icon">👨‍🎓</div>
+
+                <h2 id="studentAuthTitle">Student Login</h2>
+
+                <div class="student-auth-tabs">
+
+                    <button
+                        type="button"
+                        class="student-auth-tab active"
+                        data-auth-mode="login">
+                        Login
+                    </button>
+
+                    <button
+                        type="button"
+                        class="student-auth-tab"
+                        data-auth-mode="register">
+                        Register
+                    </button>
+
+                </div>
+
+                <form id="studentAuthForm">
+
+                    <div id="studentRegisterFields" hidden>
+
+                        <label for="registerStudentName">Full Name</label>
+                        <input
+                            type="text"
+                            id="registerStudentName"
+                            placeholder="Enter your full name"
+                        >
+
+                    </div>
+
+                    <label for="authStudentEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="authStudentEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="authStudentPassword">Password</label>
+                    <input
+                        type="password"
+                        id="authStudentPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit" class="submit-btn">
+                        Continue →
+                    </button>
+
+                </form>
+
+                <p id="studentAuthMessage"></p>
+
+            </div>
+
+        </div>
+
     </main>
 
     <!-- Footer -->
@@ -552,6 +866,8 @@
                 <h3>Quick Links</h3>
                 <a href="#home">Home</a>
                 <a href="#courses">Courses</a>
+                <a href="#learning">Notes & Quizzes</a>
+                <a href="#myLearning">My Learning</a>
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
             </div>
