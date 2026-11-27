@@ -1100,3 +1100,564 @@ a {
         bottom: 85px;
     }
 }
+
+/* =========================================
+   LEARNOVA - NEW LEARNING FEATURES
+========================================= */
+
+/* STUDENT NAVIGATION */
+
+.student-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-nav button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.nav-btn {
+    display: inline-block;
+}
+
+
+/* COURSE LEARNING BUTTON */
+
+.learn-course-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: #eaf4ff;
+    color: #1768b5;
+    border: 1px solid #c8def5;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.learn-course-btn:hover {
+    background: #1768b5;
+    color: white;
+}
+
+
+/* LEARNING SECTION */
+
+.learning-section {
+    background: #f5f8fc;
+}
+
+.learning-course-selector {
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.learning-course-selector label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.learning-course-selector select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce6f1;
+    border-radius: 7px;
+    background: white;
+    color: #193653;
+    font-size: 15px;
+    outline: none;
+}
+
+.learning-course-selector select:focus {
+    border-color: #2785d5;
+}
+
+
+/* LEARNING TABS */
+
+.learning-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.learning-tab {
+    padding: 12px 22px;
+    background: white;
+    color: #1768b5;
+    border: 1px solid #dce6f1;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.learning-tab.active,
+.learning-tab:hover {
+    background: #1768b5;
+    color: white;
+    border-color: #1768b5;
+}
+
+
+/* LEARNING PANELS */
+
+.learning-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e0e8f1;
+    border-radius: 12px;
+}
+
+.learning-panel-heading {
+    margin-bottom: 22px;
+}
+
+.learning-panel-heading h3 {
+    color: #123d72;
+    font-size: 22px;
+}
+
+.learning-panel-heading p {
+    color: #8291a4;
+    font-size: 14px;
+}
+
+
+/* NOTES */
+
+#courseNotesContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.course-note-card {
+    padding: 22px;
+    border: 1px solid #e0e8f1;
+    border-radius: 10px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.course-note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20, 55, 90, 0.08);
+}
+
+.course-note-card h3 {
+    color: #123d72;
+    margin-bottom: 10px;
+}
+
+.course-note-card p {
+    color: #71839a;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.course-note-card a {
+    display: inline-block;
+    color: #1768b5;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* QUIZZES */
+
+#courseQuizContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.course-quiz-card {
+    padding: 22px;
+    border: 1px solid #e0e8f1;
+    border-radius: 10px;
+    background: white;
+}
+
+.course-quiz-card h3 {
+    color: #123d72;
+    margin-bottom: 8px;
+}
+
+.course-quiz-card p {
+    color: #71839a;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.course-quiz-card button,
+#quizResultContainer button,
+#myLearning button,
+#courseLearning button {
+    padding: 11px 18px;
+    background: #1768b5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.course-quiz-card button:hover,
+#quizResultContainer button:hover,
+#myLearning button:hover,
+#courseLearning button:hover {
+    background: #0c477f;
+}
+
+
+/* QUIZ QUESTIONS */
+
+#activeQuizForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#activeQuizForm > h3 {
+    color: #123d72;
+    font-size: 23px;
+}
+
+.quiz-question {
+    padding: 20px;
+    background: #f5f8fc;
+    border: 1px solid #e0e8f1;
+    border-radius: 9px;
+}
+
+.quiz-question h4 {
+    color: #193653;
+    margin-bottom: 15px;
+}
+
+.quiz-question label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #52677e;
+}
+
+.quiz-question label:hover {
+    background: #eaf4ff;
+}
+
+.quiz-question input {
+    accent-color: #1768b5;
+}
+
+
+/* QUIZ RESULT */
+
+#quizResultContainer {
+    margin-top: 25px;
+    padding: 25px;
+    background: #edf5ff;
+    border: 1px solid #c8def5;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#quizResultContainer h3 {
+    color: #123d72;
+}
+
+.quiz-result-score {
+    margin: 15px 0;
+}
+
+#quizScore {
+    display: block;
+    color: #1768b5;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+#quizPercentage {
+    color: #2785d5;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#quizFeedback {
+    color: #52677e;
+    margin-bottom: 15px;
+}
+
+
+/* EMPTY STATES */
+
+.learning-empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    background: #f5f8fc;
+    border: 1px dashed #cbd9e8;
+    border-radius: 10px;
+}
+
+.learning-empty-state > span {
+    font-size: 42px;
+}
+
+.learning-empty-state h3 {
+    color: #123d72;
+    margin: 10px 0;
+}
+
+.learning-empty-state p {
+    color: #8291a4;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* COURSE LEARNING AREA */
+
+.course-learning-section {
+    background: #fff;
+}
+
+.course-learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.course-learning-card {
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #e0e8f1;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.course-learning-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(20, 55, 90, 0.08);
+}
+
+.course-learning-card > span {
+    font-size: 40px;
+}
+
+.course-learning-card h3 {
+    color: #123d72;
+    margin: 10px 0;
+}
+
+.course-learning-card p {
+    color: #71839a;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+#backToLearning {
+    margin-top: 10px;
+}
+
+
+/* MY LEARNING DASHBOARD */
+
+.my-learning-section {
+    background: #f5f8fc;
+}
+
+#studentWelcome {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e0e8f1;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#studentWelcome h3 {
+    color: #123d72;
+}
+
+#myCoursesContainer {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e0e8f1;
+}
+
+#myCoursesContainer > h3 {
+    color: #123d72;
+    margin: 25px 0 15px;
+}
+
+#myCoursesContainer > h3:first-child {
+    margin-top: 0;
+}
+
+#studentCoursesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.student-course-card {
+    padding: 20px;
+    border: 1px solid #dce6f1;
+    border-radius: 9px;
+    background: #fafdff;
+}
+
+.student-course-card h3 {
+    color: #123d72;
+    margin-bottom: 12px;
+}
+
+.student-progress-item {
+    padding: 18px;
+    margin-bottom: 12px;
+    background: #f5f8fc;
+    border-radius: 8px;
+}
+
+.student-progress-item h4 {
+    color: #123d72;
+}
+
+.student-progress-item p {
+    color: #71839a;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.student-progress-item progress {
+    width: 100%;
+    height: 10px;
+    accent-color: #1768b5;
+}
+
+.quiz-history-item {
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #f5f8fc;
+    border-radius: 7px;
+    color: #52677e;
+}
+
+
+/* STUDENT AUTHENTICATION MODAL */
+
+.student-auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.student-auth-tab {
+    flex: 1;
+    padding: 11px;
+    background: #edf5ff;
+    color: #1768b5;
+    border: 1px solid #dce7f5;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.student-auth-tab.active {
+    background: #1768b5;
+    color: white;
+}
+
+#studentAuthForm label {
+    display: block;
+    margin: 12px 0 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #193653;
+}
+
+#studentAuthForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd8e6;
+    border-radius: 5px;
+    outline: none;
+}
+
+#studentAuthForm input:focus {
+    border-color: #2785d5;
+}
+
+#studentAuthMessage {
+    color: #d93636;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .student-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #courseNotesContainer,
+    #courseQuizContainer,
+    #studentCoursesList {
+        grid-template-columns: 1fr;
+    }
+
+    .course-learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-panel {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .learning-tabs {
+        flex-direction: column;
+    }
+
+    .learning-tab {
+        width: 100%;
+    }
+
+    #studentWelcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-note-card,
+    .course-quiz-card {
+        padding: 17px;
+    }
+
+}
