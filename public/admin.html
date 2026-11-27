@@ -4,71 +4,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learnova Admin Dashboard</title>
+    <title>Learnova Admin</title>
     <link rel="stylesheet" href="admin.css">
 </head>
 
 <body>
 
-    <div class="dashboard-header">
-        <div>
-            <h1>Learnova Admin Dashboard</h1>
-            <p>Manage your student enrollments</p>
-        </div>
+    <!-- LOGIN SECTION -->
+    <div id="loginContainer">
+        <h1>Learnova Admin</h1>
+        <p>Sign in to manage Learnova</p>
+
+        <form id="loginForm">
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
     </div>
 
-    <div class="stats-container">
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboardContainer" style="display: none;">
 
-        <div class="stat-card">
-            <h3>Total Students</h3>
-            <h2 id="totalStudents">0</h2>
+        <div class="dashboard-header">
+            <div>
+                <h1>Learnova Admin Dashboard</h1>
+                <p>Manage your student enrollments</p>
+            </div>
+
+            <div>
+                <span id="adminName"></span>
+                <button id="logoutButton" type="button">Logout</button>
+            </div>
         </div>
 
-        <div class="stat-card">
-            <h3>Available Courses</h3>
-            <h2 id="totalCourses">5</h2>
+        <!-- OWNER ONLY: CREATE ADMIN -->
+        <div id="createAdminSection" style="display: none;">
+
+            <h2>Create New Admin</h2>
+
+            <form id="createAdminForm">
+                <input type="text" id="newAdminName"
+                    placeholder="Admin name" required>
+
+                <input type="email" id="newAdminEmail"
+                    placeholder="Admin email" required>
+
+                <input type="password" id="newAdminPassword"
+                    placeholder="Password (minimum 8 characters)" required>
+
+                <button type="submit">Create Admin</button>
+            </form>
+
+            <p id="createAdminMessage"></p>
+
+        </div>
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Courses</h3>
+                <h2 id="totalCourses">5</h2>
+            </div>
+
+        </div>
+
+        <div class="students-section">
+
+            <h2>Enrolled Students</h2>
+
+            <div class="table-controls">
+
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search by name or email..."
+                >
+
+                <select id="courseFilter">
+                    <option value="">All Courses</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody"></tbody>
+            </table>
+
         </div>
 
     </div>
-    <div class="students-section">
-
-    <h2>Enrolled Students</h2>
-
-    <div class="table-controls">
-        <input
-            type="text"
-            id="searchStudent"
-            placeholder="Search by name or email..."
-        >
-
-        <select id="courseFilter">
-            <option value="">All Courses</option>
-            <option value="Complete Web Development">Web Development</option>
-            <option value="Python Programming">Python Programming</option>
-            <option value="Introduction to Data Science">Data Science</option>
-            <option value="UI/UX Design Fundamentals">UI/UX Design</option>
-            <option value="Digital Marketing Essentials">Digital Marketing</option>
-        </select>
-    </div>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Course</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody id="studentTableBody">
-        </tbody>
-    </table>
-
-</div>
 
     <script src="admin.js"></script>
-</body>
 
+</body>
 </html>
