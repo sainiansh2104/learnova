@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnova Owner Setup</title>
+</head>
+<body>
+    <h1>Create Learnova Owner Account</h1>
+
+    <form id="ownerForm">
+        <input type="text" id="name" placeholder="Owner name" required>
+        <br><br>
+
+        <input type="email" id="email" placeholder="Owner email" required>
+        <br><br>
+
+        <input type="password" id="password" placeholder="Password (minimum 8 characters)" required>
+        <br><br>
+
+        <input type="password" id="setupKey" placeholder="Owner setup key" required>
+        <br><br>
+
+        <button type="submit">Create Owner Account</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        document.getElementById("ownerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const response = await fetch("/api/admin/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value,
+                    setupKey: document.getElementById("setupKey").value
+                })
+            });
+
+            const data = await response.json();
+            document.getElementById("message").textContent = data.message;
+        });
+    </script>
+</body>
+</html>
